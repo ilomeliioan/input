@@ -23,7 +23,9 @@ public class PlayerInteraction : MonoBehaviour
         if (Physics.Raycast(cameraPivot.position,
          cameraPivot.forward, out RaycastHit hit, distance, raycastMask,QueryTriggerInteraction.Ignore));
     {
-    Debug.Log(hit.collider.name);
+     Interactable target = hit.collider.GetComponentInParent<Interactable>();
+     if(target != null)
+     target.Interact();
     }
     }
 }
